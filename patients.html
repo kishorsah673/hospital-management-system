@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients - Neuro Hospital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">🏥</div>
+            <h2>NEURO HOSPITAL</h2>
+            <p>Saptari, Madhesh Pradesh</p>
+        </div>
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="patients.html" class="active">👥 Patients</a></li>
+                <li><a href="doctors.html">👨‍⚕️ Doctors</a></li>
+                <li><a href="appointments.html">📅 Appointments</a></li>
+                <li><a href="reports.html">📈 Reports</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <div class="hospital-logo">🏥</div>
+                        <div class="hospital-info">
+                            <h1 class="hospital-name">NEURO HOSPITAL</h1>
+                            <p class="hospital-location">Saptari, Madhesh Pradesh, Nepal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <h2 class="page-title">Patient Management</h2>
+
+            <!-- Add Patient Form -->
+            <div class="form-section">
+                <h3>Add New Patient</h3>
+                <form id="patientForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" placeholder="Enter patient name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge">Age</label>
+                        <input type="number" id="patientAge" placeholder="Age" min="1" max="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientGender">Gender</label>
+                        <select id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">Phone</label>
+                        <input type="tel" id="patientPhone" placeholder="Phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientProblem">Medical Problem</label>
+                        <input type="text" id="patientProblem" placeholder="Describe medical issue" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientRoom">Room Number</label>
+                        <input type="text" id="patientRoom" placeholder="Room number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Patient</button>
+                </form>
+            </div>
+
+            <!-- Patients List -->
+            <div class="data-section">
+                <h3>Patient Records</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Problem</th>
+                                <th>Room</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center">No patients added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <main>
+        <div class="container">
+            <h2 class="page-title">Patient Management</h2>
+
+            <!-- Add Patient Form -->
+            <div class="form-section">
+                <h3>Add New Patient</h3>
+                <form id="patientForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" placeholder="Enter patient name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge">Age</label>
+                        <input type="number" id="patientAge" placeholder="Age" min="1" max="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientGender">Gender</label>
+                        <select id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">Phone</label>
+                        <input type="tel" id="patientPhone" placeholder="Phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientProblem">Medical Problem</label>
+                        <input type="text" id="patientProblem" placeholder="Describe medical issue" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientRoom">Room Number</label>
+                        <input type="text" id="patientRoom" placeholder="Room number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Patient</button>
+                </form>
+            </div>
+
+            <!-- Patients List -->
+            <div class="data-section">
+                <h3>Patient Records</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Problem</th>
+                                <th>Room</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center">No patients added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Neuro Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">HMS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="patients.html">Patients</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">Appointments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reports.html">Reports</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <h1>Patient Management</h1>
+        <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addPatientModal">Add New Patient</button>
+        <input type="text" id="searchPatient" class="form-control mb-3" placeholder="Search Patients...">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Problem/Disease</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="patientTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Add Patient Modal -->
+    <div class="modal fade" id="addPatientModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Patient</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="patientForm">
+                        <div class="mb-3">
+                            <label for="patientName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="patientName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientAge" class="form-label">Age</label>
+                            <input type="number" class="form-control" id="patientAge" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientGender" class="form-label">Gender</label>
+                            <select class="form-control" id="patientGender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientProblem" class="form-label">Problem/Disease</label>
+                            <input type="text" class="form-control" id="patientProblem" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientContact" class="form-label">Contact</label>
+                            <input type="text" class="form-control" id="patientContact" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Patient</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

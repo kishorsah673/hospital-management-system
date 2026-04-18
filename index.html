@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuro Hospital - Complete System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            background: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .hero .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .hero .btn-primary {
+            background: white;
+            color: #0066cc;
+        }
+
+        .hero .btn-primary:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">🏥</div>
+            <h2>NEURO HOSPITAL</h2>
+            <p>Saptari, Madhesh Pradesh</p>
+        </div>
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="index.html" class="active">🏠 Home</a></li>
+                <li><a href="dashboard.html">📊 Hospital Dashboard</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <div class="hospital-logo">🏥</div>
+                        <div class="hospital-info">
+                            <h1 class="hospital-name">NEURO HOSPITAL</h1>
+                            <p class="hospital-location">Saptari, Madhesh Pradesh, Nepal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Welcome to Neuro Hospital</h2>
+                    <p>Providing Expert Neurological Care and Advanced Treatment</p>
+                    <div class="cta-buttons">
+                        <a href="dashboard.html" class="btn btn-primary">Access Hospital Dashboard</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="services">
+                <div class="container">
+                    <h2 class="section-title">Our Services</h2>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">🧠</div>
+                            <h3>Neurology</h3>
+                            <p>Expert neurological diagnosis and treatment</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">🔬</div>
+                            <h3>Diagnostics</h3>
+                            <p>Advanced imaging and diagnostic services</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">💊</div>
+                            <h3>Pharmacy</h3>
+                            <p>Complete pharmaceutical services</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">🏨</div>
+                            <h3>Inpatient Care</h3>
+                            <p>Comfortable rooms and round-the-clock care</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="why-choose">
+                <div class="container">
+                    <h2 class="section-title">Why Choose Neuro Hospital</h2>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <h4>Expert Doctors</h4>
+                            <p>Highly qualified neurologists with years of experience</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Modern Equipment</h4>
+                            <p>State-of-the-art medical technology and facilities</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>24/7 Support</h4>
+                            <p>Round-the-clock emergency services</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Patient Care</h4>
+                            <p>Compassionate care and patient-centric approach</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Information -->
+            <section class="contact-info">
+                <div class="container">
+                    <h2 class="section-title">Contact Information</h2>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <h4>📍 Location</h4>
+                            <p>Saptari District<br>Madhesh Pradesh, Nepal</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>📞 Phone</h4>
+                            <p>+977 20 XXXXX<br>Emergency: 102</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>✉️ Email</h4>
+                            <p>info@neurohospital.np<br>emergency@neurohospital.np</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>⏰ Hours</h4>
+                            <p>24/7 Emergency<br>Outpatient: 9 AM - 6 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+                                <label for="patientAge">Age</label>
+                                <input type="number" id="patientAge" placeholder="Age" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientGender">Gender</label>
+                                <select id="patientGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientPhone">Phone</label>
+                                <input type="tel" id="patientPhone" placeholder="Phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientProblem">Medical Problem</label>
+                                <textarea id="patientProblem" placeholder="Describe the medical problem" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientRoom">Room Number</label>
+                                <input type="text" id="patientRoom" placeholder="Room number" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Patient</button>
+                        </form>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="dashboard-card">
+                        <h3>Patient Statistics</h3>
+                        <p style="font-size: 24px; color: #0066cc; margin: 20px 0;"><strong id="patientCount">0</strong> Total Patients</p>
+                        <div style="margin-top: 20px;">
+                            <p>✓ Active patients: <strong id="activePatients">0</strong></p>
+                            <p>✓ Discharged: <strong id="dischargedPatients">0</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patients Table -->
+                <div class="data-section">
+                    <h3>Patient Records</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Gender</th>
+                                    <th>Problem</th>
+                                    <th>Room</th>
+                                    <th>Phone</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientTableBody">
+                                <tr>
+                                    <td colspan="8" class="text-center">No patients yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: DOCTORS -->
+            <div id="doctors" class="tab-content">
+                <div class="two-column">
+                    <!-- Add Doctor Form -->
+                    <div class="form-section">
+                        <h3>Add New Doctor</h3>
+                        <form id="doctorForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="doctorName">Doctor Name</label>
+                                <input type="text" id="doctorName" placeholder="Enter doctor name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorSpecialty">Specialty</label>
+                                <select id="doctorSpecialty" required>
+                                    <option value="">Select Specialty</option>
+                                    <option value="Neurology">Neurology</option>
+                                    <option value="General Medicine">General Medicine</option>
+                                    <option value="Surgery">Surgery</option>
+                                    <option value="Cardiology">Cardiology</option>
+                                    <option value="Orthopedics">Orthopedics</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorPhone">Phone</label>
+                                <input type="tel" id="doctorPhone" placeholder="Phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorExperience">Experience (Years)</label>
+                                <input type="number" id="doctorExperience" placeholder="Years of experience" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorSchedule">Schedule</label>
+                                <input type="text" id="doctorSchedule" placeholder="e.g., Mon-Fri 9AM-5PM" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctorEmail">Email</label>
+                                <input type="email" id="doctorEmail" placeholder="Email address" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Doctor</button>
+                        </form>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="dashboard-card">
+                        <h3>Doctor Statistics</h3>
+                        <p style="font-size: 24px; color: #0066cc; margin: 20px 0;"><strong id="doctorCount">0</strong> Total Doctors</p>
+                        <div style="margin-top: 20px;" id="departmentBreakdown">
+                            <p>Neurology: <strong>0</strong></p>
+                            <p>General: <strong>0</strong></p>
+                            <p>Surgery: <strong>0</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctors Table -->
+                <div class="data-section">
+                    <h3>Doctor Records</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Specialty</th>
+                                    <th>Experience</th>
+                                    <th>Schedule</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doctorTableBody">
+                                <tr>
+                                    <td colspan="8" class="text-center">No doctors yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: APPOINTMENTS -->
+            <div id="appointments" class="tab-content">
+                <div class="two-column">
+                    <!-- Book Appointment Form -->
+                    <div class="form-section">
+                        <h3>Book New Appointment</h3>
+                        <form id="appointmentForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="appointmentPatientName">Patient Name</label>
+                                <input type="text" id="appointmentPatientName" placeholder="Enter patient name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentDoctor">Select Doctor</label>
+                                <select id="appointmentDoctor" required>
+                                    <option value="">Select Doctor</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentDate">Date</label>
+                                <input type="date" id="appointmentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Time</label>
+                                <input type="time" id="appointmentTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentReason">Reason for Visit</label>
+                                <textarea id="appointmentReason" placeholder="Describe reason for appointment" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentPhone">Contact Phone</label>
+                                <input type="tel" id="appointmentPhone" placeholder="Phone number" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Book Appointment</button>
+                        </form>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="dashboard-card">
+                        <h3>Appointment Statistics</h3>
+                        <p style="font-size: 24px; color: #0066cc; margin: 20px 0;"><strong id="appointmentCount">0</strong> Total Appointments</p>
+                        <div style="margin-top: 20px;">
+                            <p>✓ Pending: <strong id="pendingCount">0</strong></p>
+                            <p>✓ Completed: <strong id="completedCount">0</strong></p>
+                            <p>✓ Cancelled: <strong id="cancelledCount">0</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointment Filters -->
+                <div class="data-section">
+                    <h3>Appointment Schedule</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterAppointments('all')">All</button>
+                        <button class="filter-btn" onclick="filterAppointments('pending')">Pending</button>
+                        <button class="filter-btn" onclick="filterAppointments('completed')">Completed</button>
+                        <button class="filter-btn" onclick="filterAppointments('cancelled')">Cancelled</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Date & Time</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Contact</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentTableBody">
+                                <tr>
+                                    <td colspan="8" class="text-center">No appointments yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: REPORTS -->
+            <div id="reports" class="tab-content">
+                <div class="form-section">
+                    <h3>Generate Reports</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="reportType">Report Type</label>
+                            <select id="reportType" onchange="updateReportContent()">
+                                <option value="">Select Report Type</option>
+                                <option value="summary">Hospital Summary</option>
+                                <option value="patients">Patient Statistics</option>
+                                <option value="doctors">Doctor Statistics</option>
+                                <option value="appointments">Appointment Statistics</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportPeriod">Period</label>
+                            <select id="reportPeriod" onchange="updateReportContent()">
+                                <option value="weekly">This Week</option>
+                                <option value="monthly" selected>This Month</option>
+                                <option value="yearly">This Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                </div>
+
+                <!-- Report Cards -->
+                <div class="stats-grid" style="margin-top: 30px;">
+                    <div class="stat-card stat-card-blue">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Total Patients</p>
+                            <p class="stat-number" id="reportPatients">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-green">
+                        <div class="stat-icon">👨‍⚕️</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Active Doctors</p>
+                            <p class="stat-number" id="reportDoctors">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-orange">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Total Appointments</p>
+                            <p class="stat-number" id="reportAppointments">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-red">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Success Rate</p>
+                            <p class="stat-number" id="reportSuccessRate">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Statistics Tables -->
+                <div class="two-column" style="margin-top: 30px;">
+                    <!-- Patient Statistics -->
+                    <div class="data-section">
+                        <h3>Patient Statistics</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric</th>
+                                        <th>Count</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientStatsBody">
+                                    <tr><td>Total Patients</td><td id="ps-total">0</td></tr>
+                                    <tr><td>Active</td><td id="ps-active">0</td></tr>
+                                    <tr><td>Discharged</td><td id="ps-discharged">0</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Doctor Statistics -->
+                    <div class="data-section">
+                        <h3>Doctor Statistics</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Specialty</th>
+                                        <th>Count</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="doctorStatsBody">
+                                    <tr><td>Neurology</td><td id="ds-neuro">0</td></tr>
+                                    <tr><td>General</td><td id="ds-general">0</td></tr>
+                                    <tr><td>Surgery</td><td id="ds-surgery">0</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointment Statistics -->
+                <div class="data-section" style="margin-top: 30px;">
+                    <h3>Appointment Statistics</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Count</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentStatsBody">
+                                <tr><td>Pending</td><td id="as-pending">0</td><td id="as-pending-pct">0%</td></tr>
+                                <tr><td>Completed</td><td id="as-completed">0</td><td id="as-completed-pct">0%</td></tr>
+                                <tr><td>Cancelled</td><td id="as-cancelled">0</td><td id="as-cancelled-pct">0%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+  

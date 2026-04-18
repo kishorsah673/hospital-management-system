@@ -1,0 +1,1072 @@
+<!-- @format -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neuro Hospital - Complete Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .tabs-container {
+        display: flex;
+        gap: 10px;
+        margin: 30px 0;
+        border-bottom: 2px solid #e0e0e0;
+        flex-wrap: wrap;
+      }
+
+      .tab-button {
+        padding: 12px 25px;
+        background: none;
+        border: none;
+        font-size: 16px;
+        font-weight: 500;
+        color: #666;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .tab-button:hover {
+        color: #0066cc;
+      }
+
+      .tab-button.active {
+        color: #0066cc;
+        border-bottom-color: #0066cc;
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      @media (max-width: 768px) {
+        .two-column {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">🏥</div>
+        <h2>NEURO HOSPITAL</h2>
+        <p>Saptari, Madhesh Pradesh</p>
+      </div>
+      <nav>
+        <ul class="sidebar-nav">
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+          <li><a href="#" onclick="switchTab('overview')">📈 Overview</a></li>
+          <li><a href="#" onclick="switchTab('patients')">👥 Patients</a></li>
+          <li><a href="#" onclick="switchTab('doctors')">👨‍⚕️ Doctors</a></li>
+          <li>
+            <a href="#" onclick="switchTab('appointments')">📅 Appointments</a>
+          </li>
+          <li><a href="#" onclick="switchTab('reports')">📋 Reports</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="header">
+        <div class="container">
+          <div class="header-content">
+            <div class="logo-section">
+              <div class="hospital-logo">🏥</div>
+              <div class="hospital-info">
+                <h1 class="hospital-name">NEURO HOSPITAL</h1>
+                <p class="hospital-location">Saptari, Madhesh Pradesh, Nepal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <h2 class="page-title">Hospital Management System</h2>
+
+        <!-- Tab Navigation -->
+        <div class="tabs-container">
+          <button class="tab-button active" onclick="switchTab('overview')">
+            📈 Overview
+          </button>
+          <button class="tab-button" onclick="switchTab('patients')">
+            👥 Patients
+          </button>
+          <button class="tab-button" onclick="switchTab('doctors')">
+            👨‍⚕️ Doctors
+          </button>
+          <button class="tab-button" onclick="switchTab('appointments')">
+            📅 Appointments
+          </button>
+          <button class="tab-button" onclick="switchTab('reports')">
+            📋 Reports
+          </button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="overview" class="tab-content active">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card stat-card-blue">
+              <div class="stat-icon">👥</div>
+              <div class="stat-content">
+                <p class="stat-label">Total Patients</p>
+                <p class="stat-number" id="totalPatients">0</p>
+              </div>
+            </div>
+            <div class="stat-card stat-card-green">
+              <div class="stat-icon">👨‍⚕️</div>
+              <div class="stat-content">
+                <p class="stat-label">Total Doctors</p>
+                <p class="stat-number" id="totalDoctors">0</p>
+              </div>
+            </div>
+            <div class="stat-card stat-card-orange">
+              <div class="stat-icon">📅</div>
+              <div class="stat-content">
+                <p class="stat-label">Today's Appointments</p>
+                <p class="stat-number" id="todayAppointments">0</p>
+              </div>
+            </div>
+            <div class="stat-card stat-card-red">
+              <div class="stat-icon">⏰</div>
+              <div class="stat-content">
+                <p class="stat-label">Pending Tasks</p>
+                <p class="stat-number" id="pendingTasks">0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Content Grid -->
+          <div class="dashboard-grid">
+            <!-- Recent Patients -->
+            <div class="dashboard-card">
+              <h3>Recent Patients</h3>
+              <ul class="list-group" id="recentPatients">
+                <li class="list-group-item">No patients yet</li>
+              </ul>
+            </div>
+
+            <!-- Recent Appointments -->
+            <div class="dashboard-card">
+              <h3>Recent Appointments</h3>
+              <ul class="list-group" id="recentAppointments">
+                <li class="list-group-item">No appointments yet</li>
+              </ul>
+            </div>
+
+            <!-- Department Stats -->
+            <div class="dashboard-card">
+              <h3>Department Stats</h3>
+              <ul class="list-group" id="departmentStats">
+                <li class="list-group-item">Neurology - 3 doctors</li>
+                <li class="list-group-item">General - 2 doctors</li>
+                <li class="list-group-item">Surgery - 2 doctors</li>
+              </ul>
+            </div>
+
+            <!-- Hospital Info -->
+            <div class="dashboard-card">
+              <h3>Hospital Information</h3>
+              <div class="info-list">
+                <p><strong>Name:</strong> Neuro Hospital</p>
+                <p>
+                  <strong>Location:</strong> Saptari, Madhesh Pradesh, Nepal
+                </p>
+                <p><strong>Total Beds:</strong> 150</p>
+                <p>
+                  <strong>Staff:</strong> <span id="staffCount">0</span> people
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PATIENTS -->
+        <div id="patients" class="tab-content">
+          <div class="two-column">
+            <!-- Add Patient Form -->
+            <div class="form-section">
+              <h3>Add New Patient</h3>
+              <form id="patientForm" class="form-grid">
+                <div class="form-group">
+                  <label for="patientName">Patient Name</label>
+                  <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Enter patient name"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label for="patientAge">Age</label>
+                  <input
+                    type="number"
+                    id="patientAge"
+                    placeholder="Age"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label for="patientGender">Gender</label>
+                  <select id="patientGender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="patientPhone">Phone</label>
+                  <input
+                    type="tel"
+                    id="patientPhone"
+                    placeholder="Phone number"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label for="patientProblem">Medical Problem</label>
+                  <textarea
+                    id="patientProblem"
+                    placeholder="Describe the medical problem"
+                    rows="3"
+                    required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="patientRoom">Room Number</label>
+                  <input
+                    type="text"
+                    id="patientRoom"
+                    placeholder="Room number"
+                    required />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Add Patient
+                </button>
+              </form>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-card">
+              <h3>Patient Statistics</h3>
+              <p style="font-size: 24px; color: #0066cc; margin: 20px 0">
+                <strong id="patientCount">0</strong> Total Patients
+              </p>
+              <div style="margin-top: 20px">
+                <p>✓ Active patients: <strong id="activePatients">0</strong></p>
+                <p>✓ Discharged: <strong id="dischargedPatients">0</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Patients Table -->
+          <div class="data-section">
+            <h3>Patient Records</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Problem</th>
+                    <th>Room</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="patientTableBody">
+                  <tr>
+                    <td colspan="8" class="text-center">No patients yet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: DOCTORS -->
+        <div id="doctors" class="tab-content">
+          <div class="two-column">
+            <!-- Add Doctor Form -->
+            <div class="form-section">
+              <h3>Add New Doctor</h3>
+              <form id="doctorForm" class="form-grid">
+                <div class="form-group">
+                  <label for="doctorName">Doctor Name</label>
+                  <input
+                    type="text"
+                    id="doctorName"
+                    placeholder="Enter doctor name"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label for="doctorSpecialty">Specialty</label>
+                  <select id="doctorSpecialty" required>
+                    <option value="">Select Specialty</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Surgery">Surgery</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="doctorPhone">Phone</label>
+                  <input
+                    type="tel"
+                    id="doctorPhone"
+                    placeholder="Phone number"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label for="doctorExperience">Experience (Years)</label>
+                  <input
+                    type="number"
+                    id="doctorExperience"
+                    placeholder="Years of experience"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label for="doctorSchedule">Schedule</label>
+                  <input
+                    type="text"
+                    id="doctorSchedule"
+                    placeholder="e.g., Mon-Fri 9AM-5PM"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label for="doctorEmail">Email</label>
+                  <input
+                    type="email"
+                    id="doctorEmail"
+                    placeholder="Email address"
+                    required />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Add Doctor
+                </button>
+              </form>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-card">
+              <h3>Doctor Statistics</h3>
+              <p style="font-size: 24px; color: #0066cc; margin: 20px 0">
+                <strong id="doctorCount">0</strong> Total Doctors
+              </p>
+              <div style="margin-top: 20px" id="departmentBreakdown">
+                <p>Neurology: <strong>0</strong></p>
+                <p>General: <strong>0</strong></p>
+                <p>Surgery: <strong>0</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Doctors Table -->
+          <div class="data-section">
+            <h3>Doctor Records</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Specialty</th>
+                    <th>Experience</th>
+                    <th>Schedule</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="doctorTableBody">
+                  <tr>
+                    <td colspan="8" class="text-center">No doctors yet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: APPOINTMENTS -->
+        <div id="appointments" class="tab-content">
+          <div class="two-column">
+            <!-- Book Appointment Form -->
+            <div class="form-section">
+              <h3>Book New Appointment</h3>
+              <form id="appointmentForm" class="form-grid">
+                <div class="form-group">
+                  <label for="appointmentPatientName">Patient Name</label>
+                  <input
+                    type="text"
+                    id="appointmentPatientName"
+                    placeholder="Enter patient name"
+                    required />
+                </div>
+                <div class="form-group">
+                  <label for="appointmentDoctor">Select Doctor</label>
+                  <select id="appointmentDoctor" required>
+                    <option value="">Select Doctor</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="appointmentDate">Date</label>
+                  <input type="date" id="appointmentDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="appointmentTime">Time</label>
+                  <input type="time" id="appointmentTime" required />
+                </div>
+                <div class="form-group">
+                  <label for="appointmentReason">Reason for Visit</label>
+                  <textarea
+                    id="appointmentReason"
+                    placeholder="Describe reason for appointment"
+                    rows="3"
+                    required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="appointmentPhone">Contact Phone</label>
+                  <input
+                    type="tel"
+                    id="appointmentPhone"
+                    placeholder="Phone number"
+                    required />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Book Appointment
+                </button>
+              </form>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-card">
+              <h3>Appointment Statistics</h3>
+              <p style="font-size: 24px; color: #0066cc; margin: 20px 0">
+                <strong id="appointmentCount">0</strong> Total Appointments
+              </p>
+              <div style="margin-top: 20px">
+                <p>✓ Pending: <strong id="pendingCount">0</strong></p>
+                <p>✓ Completed: <strong id="completedCount">0</strong></p>
+                <p>✓ Cancelled: <strong id="cancelledCount">0</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appointment Filters -->
+          <div class="data-section">
+            <h3>Appointment Schedule</h3>
+            <div class="filter-buttons">
+              <button
+                class="filter-btn active"
+                onclick="filterAppointments('all')">
+                All
+              </button>
+              <button
+                class="filter-btn"
+                onclick="filterAppointments('pending')">
+                Pending
+              </button>
+              <button
+                class="filter-btn"
+                onclick="filterAppointments('completed')">
+                Completed
+              </button>
+              <button
+                class="filter-btn"
+                onclick="filterAppointments('cancelled')">
+                Cancelled
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date & Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentTableBody">
+                  <tr>
+                    <td colspan="8" class="text-center">No appointments yet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: REPORTS -->
+        <div id="reports" class="tab-content">
+          <div class="form-section">
+            <h3>Generate Reports</h3>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+              <div class="form-group">
+                <label for="reportType">Report Type</label>
+                <select id="reportType" onchange="updateReportContent()">
+                  <option value="">Select Report Type</option>
+                  <option value="summary">Hospital Summary</option>
+                  <option value="patients">Patient Statistics</option>
+                  <option value="doctors">Doctor Statistics</option>
+                  <option value="appointments">Appointment Statistics</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reportPeriod">Period</label>
+                <select id="reportPeriod" onchange="updateReportContent()">
+                  <option value="weekly">This Week</option>
+                  <option value="monthly" selected>This Month</option>
+                  <option value="yearly">This Year</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="generateReport()">
+              Generate Report
+            </button>
+          </div>
+
+          <!-- Report Cards -->
+          <div class="stats-grid" style="margin-top: 30px">
+            <div class="stat-card stat-card-blue">
+              <div class="stat-icon">👥</div>
+              <div class="stat-content">
+                <p class="stat-label">Total Patients</p>
+                <p class="stat-number" id="reportPatients">0</p>
+              </div>
+            </div>
+            <div class="stat-card stat-card-green">
+              <div class="stat-icon">👨‍⚕️</div>
+              <div class="stat-content">
+                <p class="stat-label">Active Doctors</p>
+                <p class="stat-number" id="reportDoctors">0</p>
+              </div>
+            </div>
+            <div class="stat-card stat-card-orange">
+              <div class="stat-icon">📅</div>
+              <div class="stat-content">
+                <p class="stat-label">Total Appointments</p>
+                <p class="stat-number" id="reportAppointments">0</p>
+              </div>
+            </div>
+            <div class="stat-card stat-card-red">
+              <div class="stat-icon">✓</div>
+              <div class="stat-content">
+                <p class="stat-label">Success Rate</p>
+                <p class="stat-number" id="reportSuccessRate">0%</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Statistics Tables -->
+          <div class="two-column" style="margin-top: 30px">
+            <!-- Patient Statistics -->
+            <div class="data-section">
+              <h3>Patient Statistics</h3>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Metric</th>
+                      <th>Count</th>
+                    </tr>
+                  </thead>
+                  <tbody id="patientStatsBody">
+                    <tr>
+                      <td>Total Patients</td>
+                      <td id="ps-total">0</td>
+                    </tr>
+                    <tr>
+                      <td>Active</td>
+                      <td id="ps-active">0</td>
+                    </tr>
+                    <tr>
+                      <td>Discharged</td>
+                      <td id="ps-discharged">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Doctor Statistics -->
+            <div class="data-section">
+              <h3>Doctor Statistics</h3>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Specialty</th>
+                      <th>Count</th>
+                    </tr>
+                  </thead>
+                  <tbody id="doctorStatsBody">
+                    <tr>
+                      <td>Neurology</td>
+                      <td id="ds-neuro">0</td>
+                    </tr>
+                    <tr>
+                      <td>General</td>
+                      <td id="ds-general">0</td>
+                    </tr>
+                    <tr>
+                      <td>Surgery</td>
+                      <td id="ds-surgery">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appointment Statistics -->
+          <div class="data-section" style="margin-top: 30px">
+            <h3>Appointment Statistics</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Count</th>
+                    <th>Percentage</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentStatsBody">
+                  <tr>
+                    <td>Pending</td>
+                    <td id="as-pending">0</td>
+                    <td id="as-pending-pct">0%</td>
+                  </tr>
+                  <tr>
+                    <td>Completed</td>
+                    <td id="as-completed">0</td>
+                    <td id="as-completed-pct">0%</td>
+                  </tr>
+                  <tr>
+                    <td>Cancelled</td>
+                    <td id="as-cancelled">0</td>
+                    <td id="as-cancelled-pct">0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Tab switching function
+      function switchTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll(".tab-content");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll(".tab-button");
+        buttons.forEach((btn) => btn.classList.remove("active"));
+
+        // Show selected tab
+        const selectedTab = document.getElementById(tabName);
+        if (selectedTab) {
+          selectedTab.classList.add("active");
+        }
+
+        // Add active class to clicked button
+        if (event && event.target) event.target.classList.add("active");
+
+        // Load data for the tab
+        if (tabName === "overview") loadDashboard();
+        if (tabName === "patients") displayPatients();
+        if (tabName === "doctors") displayDoctors();
+        if (tabName === "appointments") displayAppointments();
+        if (tabName === "reports") updateReportContent();
+      }
+
+      // Load Dashboard
+      function loadDashboard() {
+        const patients = JSON.parse(localStorage.getItem("patients") || "[]");
+        const doctors = JSON.parse(localStorage.getItem("doctors") || "[]");
+        const appointments = JSON.parse(
+          localStorage.getItem("appointments") || "[]",
+        );
+
+        document.getElementById("totalPatients").textContent = patients.length;
+        document.getElementById("totalDoctors").textContent = doctors.length;
+        document.getElementById("staffCount").textContent = doctors.length;
+
+        const today = new Date().toISOString().split("T")[0];
+        const todayAppts = appointments.filter((a) => a.date === today).length;
+        document.getElementById("todayAppointments").textContent = todayAppts;
+
+        const pending = appointments.filter(
+          (a) => a.status === "pending",
+        ).length;
+        document.getElementById("pendingTasks").textContent = pending;
+
+        // Recent Patients
+        const recentPatients = patients.slice(-5).reverse();
+        const patientsList = document.getElementById("recentPatients");
+        patientsList.innerHTML =
+          recentPatients.length ?
+            recentPatients
+              .map(
+                (p) =>
+                  `<li class="list-group-item">${p.name} - ${p.problem}</li>`,
+              )
+              .join("")
+          : '<li class="list-group-item">No patients yet</li>';
+
+        // Recent Appointments
+        const recentAppts = appointments.slice(-5).reverse();
+        const apptsList = document.getElementById("recentAppointments");
+        apptsList.innerHTML =
+          recentAppts.length ?
+            recentAppts
+              .map(
+                (a) =>
+                  `<li class="list-group-item">${a.patientName} → Dr. ${a.doctor} (${a.date})</li>`,
+              )
+              .join("")
+          : '<li class="list-group-item">No appointments yet</li>';
+      }
+
+      // Display Patients
+      function displayPatients() {
+        const patients = JSON.parse(localStorage.getItem("patients") || "[]");
+        document.getElementById("patientCount").textContent = patients.length;
+
+        const tbody = document.getElementById("patientTableBody");
+        tbody.innerHTML =
+          patients.length ?
+            patients
+              .map(
+                (p, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${p.name}</td>
+                    <td>${p.age}</td>
+                    <td>${p.gender}</td>
+                    <td>${p.problem}</td>
+                    <td>${p.room}</td>
+                    <td>${p.phone}</td>
+                    <td><button class="btn-small" onclick="deletePatient(${i})">Delete</button></td>
+                </tr>
+            `,
+              )
+              .join("")
+          : '<tr><td colspan="8" class="text-center">No patients yet</td></tr>';
+      }
+
+      // Add Patient
+      const patientForm = document.getElementById("patientForm");
+      if (patientForm) {
+        patientForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const patient = {
+            name: document.getElementById("patientName").value,
+            age: document.getElementById("patientAge").value,
+            gender: document.getElementById("patientGender").value,
+            phone: document.getElementById("patientPhone").value,
+            problem: document.getElementById("patientProblem").value,
+            room: document.getElementById("patientRoom").value,
+            date: new Date().toISOString(),
+          };
+
+          let patients = JSON.parse(localStorage.getItem("patients") || "[]");
+          patients.push(patient);
+          localStorage.setItem("patients", JSON.stringify(patients));
+
+          this.reset();
+          displayPatients();
+          loadDashboard();
+        });
+      }
+
+      // Delete Patient
+      function deletePatient(index) {
+        let patients = JSON.parse(localStorage.getItem("patients") || "[]");
+        patients.splice(index, 1);
+        localStorage.setItem("patients", JSON.stringify(patients));
+        displayPatients();
+        loadDashboard();
+      }
+
+      // Display Doctors
+      function displayDoctors() {
+        const doctors = JSON.parse(localStorage.getItem("doctors") || "[]");
+        document.getElementById("doctorCount").textContent = doctors.length;
+
+        const tbody = document.getElementById("doctorTableBody");
+        tbody.innerHTML =
+          doctors.length ?
+            doctors
+              .map(
+                (d, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${d.name}</td>
+                    <td>${d.specialty}</td>
+                    <td>${d.experience} yrs</td>
+                    <td>${d.schedule}</td>
+                    <td>${d.email}</td>
+                    <td>${d.phone}</td>
+                    <td><button class="btn-small" onclick="deleteDoctor(${i})">Delete</button></td>
+                </tr>
+            `,
+              )
+              .join("")
+          : '<tr><td colspan="8" class="text-center">No doctors yet</td></tr>';
+
+        // Update doctor select in appointments
+        const doctorSelect = document.getElementById("appointmentDoctor");
+        if (doctorSelect) {
+          doctorSelect.innerHTML =
+            '<option value="">Select Doctor</option>' +
+            doctors
+              .map(
+                (d) =>
+                  `<option value="${d.name}">Dr. ${d.name} - ${d.specialty}</option>`,
+              )
+              .join("");
+        }
+      }
+
+      // Add Doctor
+      const doctorForm = document.getElementById("doctorForm");
+      if (doctorForm) {
+        doctorForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const doctor = {
+            name: document.getElementById("doctorName").value,
+            specialty: document.getElementById("doctorSpecialty").value,
+            phone: document.getElementById("doctorPhone").value,
+            experience: document.getElementById("doctorExperience").value,
+            schedule: document.getElementById("doctorSchedule").value,
+            email: document.getElementById("doctorEmail").value,
+            date: new Date().toISOString(),
+          };
+
+          let doctors = JSON.parse(localStorage.getItem("doctors") || "[]");
+          doctors.push(doctor);
+          localStorage.setItem("doctors", JSON.stringify(doctors));
+
+          this.reset();
+          displayDoctors();
+          loadDashboard();
+        });
+      }
+
+      // Delete Doctor
+      function deleteDoctor(index) {
+        let doctors = JSON.parse(localStorage.getItem("doctors") || "[]");
+        doctors.splice(index, 1);
+        localStorage.setItem("doctors", JSON.stringify(doctors));
+        displayDoctors();
+        loadDashboard();
+      }
+
+      // Display Appointments
+      function displayAppointments(filter = "all") {
+        const appointments = JSON.parse(
+          localStorage.getItem("appointments") || "[]",
+        );
+        document.getElementById("appointmentCount").textContent =
+          appointments.length;
+
+        let filtered = appointments;
+        if (filter !== "all") {
+          filtered = appointments.filter((a) => a.status === filter);
+        }
+
+        const tbody = document.getElementById("appointmentTableBody");
+        tbody.innerHTML =
+          filtered.length ?
+            filtered
+              .map(
+                (a, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${a.patientName}</td>
+                    <td>Dr. ${a.doctor}</td>
+                    <td>${a.date} ${a.time}</td>
+                    <td>${a.reason}</td>
+                    <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+                    <td>${a.phone}</td>
+                    <td><button class="btn-small" onclick="deleteAppointment(${i})">Delete</button></td>
+                </tr>
+            `,
+              )
+              .join("")
+          : '<tr><td colspan="8" class="text-center">No appointments found</td></tr>';
+
+        // Update stats
+        document.getElementById("pendingCount").textContent =
+          appointments.filter((a) => a.status === "pending").length;
+        document.getElementById("completedCount").textContent =
+          appointments.filter((a) => a.status === "completed").length;
+        document.getElementById("cancelledCount").textContent =
+          appointments.filter((a) => a.status === "cancelled").length;
+      }
+
+      // Add Appointment
+      const appointmentForm = document.getElementById("appointmentForm");
+      if (appointmentForm) {
+        appointmentForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const appointment = {
+            patientName: document.getElementById("appointmentPatientName")
+              .value,
+            doctor: document.getElementById("appointmentDoctor").value,
+            date: document.getElementById("appointmentDate").value,
+            time: document.getElementById("appointmentTime").value,
+            reason: document.getElementById("appointmentReason").value,
+            phone: document.getElementById("appointmentPhone").value,
+            status: "pending",
+            createdDate: new Date().toISOString(),
+          };
+
+          let appointments = JSON.parse(
+            localStorage.getItem("appointments") || "[]",
+          );
+          appointments.push(appointment);
+          localStorage.setItem("appointments", JSON.stringify(appointments));
+
+          this.reset();
+          displayAppointments();
+          loadDashboard();
+        });
+      }
+
+      // Delete Appointment
+      function deleteAppointment(index) {
+        let appointments = JSON.parse(
+          localStorage.getItem("appointments") || "[]",
+        );
+        appointments.splice(index, 1);
+        localStorage.setItem("appointments", JSON.stringify(appointments));
+        displayAppointments();
+        loadDashboard();
+      }
+
+      // Filter Appointments
+      function filterAppointments(status) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        if (event && event.target) event.target.classList.add("active");
+        displayAppointments(status);
+      }
+
+      // Generate Report
+      function generateReport() {
+        updateReportContent();
+      }
+
+      // Update Report Content
+      function updateReportContent() {
+        const patients = JSON.parse(localStorage.getItem("patients") || "[]");
+        const doctors = JSON.parse(localStorage.getItem("doctors") || "[]");
+        const appointments = JSON.parse(
+          localStorage.getItem("appointments") || "[]",
+        );
+
+        document.getElementById("reportPatients").textContent = patients.length;
+        document.getElementById("reportDoctors").textContent = doctors.length;
+        document.getElementById("reportAppointments").textContent =
+          appointments.length;
+
+        const completed = appointments.filter(
+          (a) => a.status === "completed",
+        ).length;
+        const successRate =
+          appointments.length ?
+            Math.round((completed / appointments.length) * 100)
+          : 0;
+        document.getElementById("reportSuccessRate").textContent =
+          successRate + "%";
+
+        // Patient stats
+        document.getElementById("ps-total").textContent = patients.length;
+        document.getElementById("ps-active").textContent = patients.length;
+        document.getElementById("ps-discharged").textContent = "0";
+
+        // Doctor stats
+        const neuro = doctors.filter((d) => d.specialty === "Neurology").length;
+        const general = doctors.filter(
+          (d) => d.specialty === "General Medicine",
+        ).length;
+        const surgery = doctors.filter((d) => d.specialty === "Surgery").length;
+        document.getElementById("ds-neuro").textContent = neuro;
+        document.getElementById("ds-general").textContent = general;
+        document.getElementById("ds-surgery").textContent = surgery;
+
+        // Appointment stats
+        const pending = appointments.filter(
+          (a) => a.status === "pending",
+        ).length;
+        const completedAppts = appointments.filter(
+          (a) => a.status === "completed",
+        ).length;
+        const cancelled = appointments.filter(
+          (a) => a.status === "cancelled",
+        ).length;
+
+        document.getElementById("as-pending").textContent = pending;
+        document.getElementById("as-pending-pct").textContent =
+          appointments.length ?
+            Math.round((pending / appointments.length) * 100) + "%"
+          : "0%";
+        document.getElementById("as-completed").textContent = completedAppts;
+        document.getElementById("as-completed-pct").textContent =
+          appointments.length ?
+            Math.round((completedAppts / appointments.length) * 100) + "%"
+          : "0%";
+        document.getElementById("as-cancelled").textContent = cancelled;
+        document.getElementById("as-cancelled-pct").textContent =
+          appointments.length ?
+            Math.round((cancelled / appointments.length) * 100) + "%"
+          : "0%";
+      }
+
+      // Initialize on page load
+      window.addEventListener("DOMContentLoaded", function () {
+        loadDashboard();
+        displayDoctors();
+      });
+    </script>
+  </body>
+</html>

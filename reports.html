@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Neuro Hospital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">🏥</div>
+            <h2>NEURO HOSPITAL</h2>
+            <p>Saptari, Madhesh Pradesh</p>
+        </div>
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="patients.html">👥 Patients</a></li>
+                <li><a href="doctors.html">👨‍⚕️ Doctors</a></li>
+                <li><a href="appointments.html">📅 Appointments</a></li>
+                <li><a href="reports.html" class="active">📈 Reports</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <div class="hospital-logo">🏥</div>
+                        <div class="hospital-info">
+                            <h1 class="hospital-name">NEURO HOSPITAL</h1>
+                            <p class="hospital-location">Saptari, Madhesh Pradesh, Nepal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <h2 class="page-title">Hospital Reports</h2>
+
+            <!-- Report Filters -->
+            <div class="form-section">
+                <h3>Generate Reports</h3>
+                <div class="filter-controls">
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select id="reportType" onchange="updateReportDisplay()">
+                            <option value="summary">Hospital Summary</option>
+                            <option value="patient">Patient Statistics</option>
+                            <option value="doctor">Doctor Statistics</option>
+                            <option value="appointment">Appointment Statistics</option>
+                            <option value="department">Department Performance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportPeriod">Period</label>
+                        <select id="reportPeriod" onchange="updateReportDisplay()">
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                    <button class="btn btn-secondary" onclick="downloadReport()">Download PDF</button>
+                </div>
+            </div>
+
+            <!-- Hospital Summary Report -->
+            <div class="report-section" id="summaryReport">
+                <h3>Hospital Summary Report</h3>
+                <div class="report-grid">
+                    <div class="report-card">
+                        <h4>Total Patients</h4>
+                        <p class="report-number" id="reportTotalPatients">0</p>
+                    </div>
+                    <div class="report-card">
+                        <h4>Total Doctors</h4>
+                        <p class="report-number" id="reportTotalDoctors">0</p>
+                    </div>
+                    <div class="report-card">
+                        <h4>Total Appointments</h4>
+                        <p class="report-number" id="reportTotalAppointments">0</p>
+                    </div>
+                    <div class="report-card">
+                        <h4>Bed Occupancy</h4>
+                        <p class="report-number" id="reportBedOccupancy">0%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Statistics -->
+            <div class="report-section" id="patientReport">
+                <h3>Patient Statistics</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Total Registered Patients</td>
+                                <td id="stat_total_patients">0</td>
+                                <td>100%</td>
+                            </tr>
+                            <tr>
+                                <td>Admitted Patients</td>
+                                <td id="stat_admitted">0</td>
+                                <td id="stat_admitted_pct">0%</td>
+                            </tr>
+                            <tr>
+                                <td>Discharged Patients</td>
+                                <td id="stat_discharged">0</td>
+                                <td id="stat_discharged_pct">0%</td>
+                            </tr>
+                            <tr>
+                                <td>Neurological Cases</td>
+                                <td id="stat_neuro">0</td>
+                                <td id="stat_neuro_pct">0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Doctor Statistics -->
+            <div class="report-section" id="doctorReport">
+                <h3>Doctor Statistics</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Specialty</th>
+                                <th>Number of Doctors</th>
+                                <th>Avg. Experience</th>
+                                <th>Consultations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Neurology</td>
+                                <td id="neuro_doctors">8</td>
+                                <td>12 years</td>
+                                <td>245</td>
+                            </tr>
+                            <tr>
+                                <td>General Medicine</td>
+                                <td id="general_doctors">5</td>
+                                <td>8 years</td>
+                                <td>180</td>
+                            </tr>
+                            <tr>
+                                <td>Surgery</td>
+                                <td id="surgery_doctors">4</td>
+                                <td>10 years</td>
+                                <td>95</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Appointment Statistics -->
+            <div class="report-section" id="appointmentReport">
+                <h3>Appointment Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>Total Appointments</h4>
+                        <p id="apt_total">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Completed</h4>
+                        <p id="apt_completed">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Pending</h4>
+                        <p id="apt_pending">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Cancelled</h4>
+                        <p id="apt_cancelled">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Statistics Chart -->
+            <div class="report-section">
+                <h3>Monthly Activity</h3>
+                <div class="chart-container" id="monthlyChart">
+                    <p>Chart visualization will be displayed here</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Neuro Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+                    </div>
+                    <div class="report-card">
+                        <h4>Total Appointments</h4>
+                        <p class="report-number" id="reportTotalAppointments">0</p>
+                    </div>
+                    <div class="report-card">
+                        <h4>Bed Occupancy</h4>
+                        <p class="report-number" id="reportBedOccupancy">0%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Statistics -->
+            <div class="report-section" id="patientReport">
+                <h3>Patient Statistics</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Total Registered Patients</td>
+                                <td id="stat_total_patients">0</td>
+                                <td>100%</td>
+                            </tr>
+                            <tr>
+                                <td>Admitted Patients</td>
+                                <td id="stat_admitted">0</td>
+                                <td id="stat_admitted_pct">0%</td>
+                            </tr>
+                            <tr>
+                                <td>Discharged Patients</td>
+                                <td id="stat_discharged">0</td>
+                                <td id="stat_discharged_pct">0%</td>
+                            </tr>
+                            <tr>
+                                <td>Neurological Cases</td>
+                                <td id="stat_neuro">0</td>
+                                <td id="stat_neuro_pct">0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Doctor Statistics -->
+            <div class="report-section" id="doctorReport">
+                <h3>Doctor Statistics</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Specialty</th>
+                                <th>Number of Doctors</th>
+                                <th>Avg. Experience</th>
+                                <th>Consultations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Neurology</td>
+                                <td id="neuro_doctors">8</td>
+                                <td>12 years</td>
+                                <td>245</td>
+                            </tr>
+                            <tr>
+                                <td>General Medicine</td>
+                                <td id="general_doctors">5</td>
+                                <td>8 years</td>
+                                <td>180</td>
+                            </tr>
+                            <tr>
+                                <td>Surgery</td>
+                                <td id="surgery_doctors">4</td>
+                                <td>10 years</td>
+                                <td>95</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Appointment Statistics -->
+            <div class="report-section" id="appointmentReport">
+                <h3>Appointment Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>Total Appointments</h4>
+                        <p id="apt_total">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Completed</h4>
+                        <p id="apt_completed">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Pending</h4>
+                        <p id="apt_pending">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Cancelled</h4>
+                        <p id="apt_cancelled">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Statistics Chart -->
+            <div class="report-section">
+                <h3>Monthly Activity</h3>
+                <div class="chart-container" id="monthlyChart">
+                    <p>Chart visualization will be displayed here</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
